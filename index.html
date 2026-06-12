@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freelance ATS | Rekruter</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav" aria-label="Główna nawigacja">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">A</span>
+          <span>Freelance ATS</span>
+        </div>
+        <a class="ghost-link" href="#candidate-form">Dodaj kandydata</a>
+      </nav>
+      <section class="hero-grid">
+        <div>
+          <p class="eyebrow">ATS dla rekrutera freelancera</p>
+          <h1>Ogarnij kandydatów, klientów i pipeline bez korporacyjnego ciężaru.</h1>
+          <p class="lead">
+            Lekki panel do prowadzenia projektów rekrutacyjnych: szybkie dodawanie kandydatów,
+            statusy procesu, priorytety, notatki i eksport CSV dla klientów.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#candidate-form">Zacznij od kandydata</a>
+            <button class="button secondary" id="export-csv" type="button">Eksport CSV</button>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Podsumowanie pipeline">
+          <span class="card-label">Ten tydzień</span>
+          <strong id="hero-count">0</strong>
+          <p>aktywnych kandydatów w procesach</p>
+          <div class="mini-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+        </aside>
+      </section>
+    </header>
+
+    <main>
+      <section class="metrics" aria-label="Kluczowe metryki">
+        <article>
+          <span id="metric-candidates">0</span>
+          <p>Kandydaci</p>
+        </article>
+        <article>
+          <span id="metric-clients">0</span>
+          <p>Klienci</p>
+        </article>
+        <article>
+          <span id="metric-interviews">0</span>
+          <p>Rozmowy</p>
+        </article>
+        <article>
+          <span id="metric-offers">0</span>
+          <p>Oferty</p>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel form-panel" id="candidate-form">
+          <div class="section-heading">
+            <p class="eyebrow">Nowy rekord</p>
+            <h2>Dodaj kandydata</h2>
+          </div>
+          <form id="ats-form">
+            <label>
+              Imię i nazwisko
+              <input name="name" type="text" placeholder="np. Anna Kowalska" required />
+            </label>
+            <label>
+              Rola
+              <input name="role" type="text" placeholder="np. Senior Java Developer" required />
+            </label>
+            <label>
+              Klient
+              <input name="client" type="text" placeholder="np. SaaS House" required />
+            </label>
+            <div class="form-row">
+              <label>
+                Status
+                <select name="stage" required>
+                  <option value="Nowy">Nowy</option>
+                  <option value="Screening">Screening</option>
+                  <option value="Rozmowa">Rozmowa</option>
+                  <option value="Oferta">Oferta</option>
+                  <option value="Zamknięty">Zamknięty</option>
+                </select>
+              </label>
+              <label>
+                Priorytet
+                <select name="priority" required>
+                  <option value="Wysoki">Wysoki</option>
+                  <option value="Średni">Średni</option>
+                  <option value="Niski">Niski</option>
+                </select>
+              </label>
+            </div>
+            <label>
+              Następny krok
+              <input name="nextStep" type="text" placeholder="np. wysłać shortlistę w piątek" />
+            </label>
+            <label>
+              Notatka
+              <textarea name="notes" rows="4" placeholder="Wynagrodzenie, dostępność, mocne strony"></textarea>
+            </label>
+            <button class="button primary full" type="submit">Zapisz w ATS</button>
+          </form>
+        </div>
+
+        <div class="panel board-panel">
+          <div class="section-heading board-heading">
+            <div>
+              <p class="eyebrow">Pipeline</p>
+              <h2>Kandydaci w procesie</h2>
+            </div>
+            <div class="filters" aria-label="Filtrowanie kandydatów">
+              <input id="search" type="search" placeholder="Szukaj po nazwisku, roli lub kliencie" />
+              <select id="stage-filter" aria-label="Filtr statusu">
+                <option value="Wszystkie">Wszystkie statusy</option>
+                <option value="Nowy">Nowy</option>
+                <option value="Screening">Screening</option>
+                <option value="Rozmowa">Rozmowa</option>
+                <option value="Oferta">Oferta</option>
+                <option value="Zamknięty">Zamknięty</option>
+              </select>
+            </div>
+          </div>
+          <div class="candidate-list" id="candidate-list" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+
+    <template id="candidate-template">
+      <article class="candidate-card">
+        <div class="candidate-topline">
+          <div>
+            <h3></h3>
+            <p class="candidate-role"></p>
+          </div>
+          <span class="priority"></span>
+        </div>
+        <dl class="candidate-meta">
+          <div><dt>Klient</dt><dd class="client"></dd></div>
+          <div><dt>Status</dt><dd class="stage"></dd></div>
+          <div><dt>Następny krok</dt><dd class="next-step"></dd></div>
+        </dl>
+        <p class="notes"></p>
+        <div class="card-actions">
+          <button class="text-button advance" type="button">Przenieś dalej</button>
+          <button class="text-button delete" type="button">Usuń</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
